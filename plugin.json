@@ -1,0 +1,226 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LingCore/WinShun-plugins/main/schema/plugin.schema.json",
+  "manifest": 1,
+  "id": "crazy-zxx.themeauto",
+  "name": {
+    "zh": "系统主题自动换",
+    "en": "Theme Auto"
+  },
+  "version": "1.0.1",
+  "description": {
+    "zh": "到点自动切换 Windows 11 的浅色/深色主题：自定义时间、日出日落（网络定位或指定坐标），或跟随 Windows 夜间模式。",
+    "en": "Switch Windows 11 between light and dark at set times, at sunrise and sunset, or together with Windows Night light."
+  },
+  "author": "Xiangxin (@crazy-zxx)",
+  "license": "MIT",
+  "icon": "icon.png",
+  "minWinShun": "0.53.0",
+  "runtime": {
+    "mode": "resident",
+    "program": "python",
+    "script": "main.py",
+    "start": "eager",
+    "idleExitSec": 0,
+    "timeoutMs": 2000,
+    "memoryMB": 256,
+    "sandbox": "normal"
+  },
+  "permissions": [
+    "ui",
+    "network"
+  ],
+  "trayMenu": {
+    "zh": "系统主题自动换",
+    "en": "Theme Auto"
+  },
+  "commands": [
+    {
+      "id": "theme",
+      "title": {
+        "zh": "系统主题自动换",
+        "en": "Theme Auto"
+      },
+      "description": {
+        "zh": "看现在是什么主题、下次什么时候换，也能立刻切一次。",
+        "en": "Show the current theme and the next switch, or switch right now."
+      },
+      "hint": {
+        "zh": "主题",
+        "en": "theme"
+      },
+      "keyword": [
+        "主题",
+        "zt",
+        "theme"
+      ],
+      "mode": "instant",
+      "icon": "ph:sun-horizon"
+    }
+  ],
+  "settings": [
+    {
+      "key": "enabled",
+      "type": "bool",
+      "title": {
+        "zh": "启用自动主题切换",
+        "en": "Auto switch"
+      },
+      "hint": {
+        "zh": "关着时插件一个主题都不改；打开后按下面的方式到点切换。",
+        "en": "While off, the plugin never touches your theme."
+      },
+      "default": false
+    },
+    {
+      "key": "mode",
+      "type": "choice",
+      "title": {
+        "zh": "切换方式",
+        "en": "How to switch"
+      },
+      "hint": {
+        "zh": "只有自定义时间用得上下面两个时刻；另外三种按规则自己算。这台设备没有环境光传感器，所以没有“跟随环境光”这一项。",
+        "en": "Only the first one uses the two times below. This device has no ambient light sensor, so there is no ambient option."
+      },
+      "default": "custom",
+      "options": [
+        {
+          "value": "custom",
+          "title": {
+            "zh": "自定义时间",
+            "en": "Set times"
+          }
+        },
+        {
+          "value": "sunrise_ip",
+          "title": {
+            "zh": "日出日落（按网络定位）",
+            "en": "Sunrise/sunset (network location)"
+          }
+        },
+        {
+          "value": "sunrise_coords",
+          "title": {
+            "zh": "日出日落（指定坐标）",
+            "en": "Sunrise/sunset (coordinates)"
+          }
+        },
+        {
+          "value": "nightlight",
+          "title": {
+            "zh": "跟随 Windows 夜间模式",
+            "en": "Follow Windows Night light"
+          }
+        }
+      ]
+    },
+    {
+      "key": "lightHour",
+      "type": "number",
+      "title": {
+        "zh": "浅色时间 · 时",
+        "en": "Light hour"
+      },
+      "default": 9,
+      "min": 0,
+      "max": 23,
+      "step": 1,
+      "unit": "时",
+      "showWhen": {
+        "mode": [
+          "custom"
+        ]
+      }
+    },
+    {
+      "key": "lightMinute",
+      "type": "number",
+      "title": {
+        "zh": "浅色时间 · 分",
+        "en": "Light minute"
+      },
+      "default": 0,
+      "min": 0,
+      "max": 59,
+      "step": 1,
+      "unit": "分",
+      "showWhen": {
+        "mode": [
+          "custom"
+        ]
+      }
+    },
+    {
+      "key": "darkHour",
+      "type": "number",
+      "title": {
+        "zh": "深色时间 · 时",
+        "en": "Dark hour"
+      },
+      "default": 19,
+      "min": 0,
+      "max": 23,
+      "step": 1,
+      "unit": "时",
+      "showWhen": {
+        "mode": [
+          "custom"
+        ]
+      }
+    },
+    {
+      "key": "darkMinute",
+      "type": "number",
+      "title": {
+        "zh": "深色时间 · 分",
+        "en": "Dark minute"
+      },
+      "default": 0,
+      "min": 0,
+      "max": 59,
+      "step": 1,
+      "unit": "分",
+      "showWhen": {
+        "mode": [
+          "custom"
+        ]
+      }
+    },
+    {
+      "key": "latitude",
+      "type": "text",
+      "title": {
+        "zh": "纬度",
+        "en": "Latitude"
+      },
+      "hint": {
+        "zh": "北纬为正，例如 31.2304；只在“指定坐标”时用。",
+        "en": "North is positive, e.g. 31.2304."
+      },
+      "default": "",
+      "showWhen": {
+        "mode": [
+          "sunrise_coords"
+        ]
+      }
+    },
+    {
+      "key": "longitude",
+      "type": "text",
+      "title": {
+        "zh": "经度",
+        "en": "Longitude"
+      },
+      "hint": {
+        "zh": "东经为正，例如 121.4737；只在“指定坐标”时用。",
+        "en": "East is positive, e.g. 121.4737."
+      },
+      "default": "",
+      "showWhen": {
+        "mode": [
+          "sunrise_coords"
+        ]
+      }
+    }
+  ]
+}
